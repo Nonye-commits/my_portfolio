@@ -7,33 +7,43 @@
   }
 
   :root {
-      --ink: #1a1a18;
-      --ink-2: #4a4a46;
-      --ink-3: #8a8a84;
-      --paper: #f8f6f1;
-      --paper-2: #f0ede6;
-      --paper-3: #e8e4db;
-      --accent: #c85c2a;
-      --accent-light: #f5e8e0;
-      --green: #2d6a4f;
-      --green-light: #e8f4ee;
-      --serif: 'DM Serif Display', Georgia, serif;
-      --sans: 'DM Sans', system-ui, sans-serif;
+      --ink: #0b1f3a;
+      --ink-2: #3f5877;
+      --ink-3: #7187a1;
+      --paper: #ffffff;
+      --paper-2: #eaf1f8;
+      --paper-3: #d8e3ef;
+      --accent: #2563eb;
+      --accent-light: #dbeafe;
+      --green: #0f766e;
+      --green-light: #ccfbf1;
+      --serif: 'Plus Jakarta Sans', Arial, sans-serif;
+      --sans: 'Inter', Arial, sans-serif;
       --max: 1100px;
       --gap: clamp(1.5rem, 4vw, 3rem);
   }
 
   html {
+      font-size: 18px;
       scroll-behavior: smooth;
   }
 
   body {
-      /* font-family: var(--sans); */
+      font-family: var(--sans);
       background: var(--paper);
       color: var(--ink);
-      font-size: 16px;
+      font-size: 1rem;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+      font-family: var(--serif);
   }
 
   /* NAV */
@@ -47,7 +57,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 1rem 2rem;
-      background: rgba(248, 246, 241, 0.92);
+      background: rgba(246, 249, 253, 0.92);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--paper-3);
   }
@@ -226,7 +236,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: radial-gradient(ellipse at 60% 40%, rgba(200, 92, 42, 0.08) 0%, transparent 60%);
+      background: radial-gradient(ellipse at 60% 40%, rgba(37, 99, 235, 0.1) 0%, transparent 60%);
       pointer-events: none;
   }
 
@@ -395,11 +405,11 @@
   }
 
   #expertise .section-label {
-      color: #e88a5a;
+      color: #7dd3fc;
   }
 
   #expertise .section-label::before {
-      background: #e88a5a;
+      background: #7dd3fc;
   }
 
   #expertise h2.section-heading {
@@ -407,7 +417,7 @@
   }
 
   #expertise .section-sub {
-      color: rgba(248, 246, 241, 0.65);
+      color: rgba(246, 249, 253, 0.65);
   }
 
   .expertise-grid {
@@ -418,20 +428,20 @@
 
   .expertise-card {
       padding: 1.75rem;
-      border: 1px solid rgba(248, 246, 241, 0.12);
+      border: 1px solid rgba(246, 249, 253, 0.12);
       border-radius: 12px;
       transition: border-color 0.2s, background 0.2s;
   }
 
   .expertise-card:hover {
-      border-color: rgba(200, 92, 42, 0.5);
-      background: rgba(200, 92, 42, 0.06);
+      border-color: rgba(125, 211, 252, 0.5);
+      background: rgba(125, 211, 252, 0.08);
   }
 
   .expertise-card .card-num {
       font-family: var(--serif);
       font-size: 1.1rem;
-      color: rgba(200, 92, 42, 0.7);
+      color: rgba(125, 211, 252, 0.8);
       margin-bottom: 1rem;
       font-style: italic;
   }
@@ -445,19 +455,21 @@
 
   .expertise-card p {
       font-size: 0.875rem;
-      color: rgba(248, 246, 241, 0.55);
+      color: rgba(246, 249, 253, 0.55);
       line-height: 1.7;
   }
 
   /* PROJECTS */
   #projects {
       background: var(--paper);
+      overflow: clip;
   }
 
   .projects-list {
       display: flex;
       flex-direction: column;
-      gap: 2.5rem;
+      gap: 6vh;
+      padding-bottom: 6vh;
   }
 
   .project-card {
@@ -465,15 +477,110 @@
       grid-template-columns: 1fr 2.5fr;
       gap: 3rem;
       padding: 2.5rem;
-      background: white;
+      background: #f5f9ff;
       border-radius: 16px;
       border: 1px solid var(--paper-3);
       transition: box-shadow 0.25s, transform 0.25s;
+      position: sticky;
+      top: 5.75rem;
+      z-index: 1;
+      box-shadow: 0 12px 35px rgba(11, 31, 58, 0.06);
+  }
+
+  /* Give each project a distinct, understated pastel surface. */
+  .project-card:nth-child(1) {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+  }
+
+  .project-card:nth-child(2) {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+  }
+
+  .project-card:nth-child(3) {
+      background: #fdf4ff;
+      border-color: #f5d0fe;
+  }
+
+  .project-card:nth-child(4) {
+      background: #fff7ed;
+      border-color: #fed7aa;
+  }
+
+  .project-card:nth-child(5) {
+      background: #fefce8;
+      border-color: #fde68a;
+  }
+
+  /* Each card stops a little lower than the one before it, creating a
+     readable stack as the following project enters the viewport. */
+  .project-card:nth-child(2) {
+      top: 7rem;
+      z-index: 2;
+  }
+
+  .project-card:nth-child(3) {
+      top: 8.25rem;
+      z-index: 3;
+  }
+
+  .project-card:nth-child(4) {
+      top: 9.5rem;
+      z-index: 4;
+  }
+
+  .project-card:nth-child(5) {
+      top: 10.75rem;
+      z-index: 5;
   }
 
   .project-card:hover {
       box-shadow: 0 8px 40px rgba(0, 0, 0, 0.07);
       transform: translateY(-2px);
+  }
+
+  .project-preview {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid var(--paper-3);
+      border-radius: 8px;
+      background: var(--paper-2);
+  }
+
+  .project-preview img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+  }
+
+  .pave-project {
+      grid-template-columns: 1.3fr 2.2fr;
+  }
+
+  .pave-preview {
+      width: 280px;
+      max-width: 100%;
+      height: 480px;
+      aspect-ratio: auto;
+  }
+
+  .pave-preview img {
+      object-fit: cover;
+      object-position: top;
+  }
+
+  .techsis-preview {
+      aspect-ratio: 2413 / 1528;
+  }
+
+  .techsis-preview img {
+      object-fit: contain;
   }
 
   .project-meta {
@@ -622,6 +729,13 @@
       background: var(--paper-2);
       border-radius: 14px;
       border: 1px solid var(--paper-3);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .testi-card:hover {
+      transform: translateY(-0.35rem);
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.14);
   }
 
   .testi-quote {
@@ -720,11 +834,11 @@
 
   .contact-inner h2 em {
       font-style: italic;
-      color: #e88a5a;
+      color: #7dd3fc;
   }
 
   .contact-inner p {
-      color: rgba(248, 246, 241, 0.6);
+      color: rgba(246, 249, 253, 0.6);
       margin-bottom: 2.5rem;
       font-size: 1rem;
   }
@@ -752,27 +866,27 @@
   }
 
   .contact-btn.primary:hover {
-      background: #e06a32;
+      background: #1d4ed8;
   }
 
   .contact-btn.secondary {
-      border: 1px solid rgba(248, 246, 241, 0.25);
+      border: 1px solid rgba(246, 249, 253, 0.25);
       color: var(--paper);
       background: transparent;
   }
 
   .contact-btn.secondary:hover {
-      border-color: rgba(248, 246, 241, 0.5);
-      background: rgba(248, 246, 241, 0.06);
+      border-color: rgba(246, 249, 253, 0.5);
+      background: rgba(246, 249, 253, 0.06);
   }
 
   footer {
       background: var(--ink);
       padding: 1.5rem 2rem;
-      border-top: 1px solid rgba(248, 246, 241, 0.08);
+      border-top: 1px solid rgba(246, 249, 253, 0.08);
       text-align: center;
       font-size: 0.8rem;
-      color: rgba(248, 246, 241, 0.35);
+      color: rgba(246, 249, 253, 0.35);
   }
 
   /* ANIMATIONS */
@@ -790,6 +904,29 @@
 
   .fade-in {
       animation: fadeUp 0.6s ease forwards;
+  }
+
+  .reveal-from-left .container > * {
+      opacity: 0;
+      transform: translateX(-3rem);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal-from-left.is-visible .container > * {
+      opacity: 1;
+      transform: translateX(0);
+  }
+
+  .reveal-from-left .container > :nth-child(2) {
+      transition-delay: 0.12s;
+  }
+
+  .reveal-from-left .container > :nth-child(3) {
+      transition-delay: 0.24s;
+  }
+
+  .reveal-from-left .container > :nth-child(4) {
+      transition-delay: 0.36s;
   }
 
   .delay-1 {
@@ -810,6 +947,14 @@
   .delay-4 {
       animation-delay: 0.5s;
       opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+      .reveal-from-left .container > * {
+          opacity: 1;
+          transform: none;
+          transition: none;
+      }
   }
 
   /* RESPONSIVE */
@@ -838,6 +983,19 @@
       .project-card {
           grid-template-columns: 1fr;
           gap: 2rem;
+      }
+
+      /* On touch-sized screens, let every project use the full viewport
+         rather than leaving several sticky cards competing for the space. */
+      .projects-list {
+          gap: 1.5rem;
+          padding-bottom: 0;
+      }
+
+      .project-card,
+      .project-card:nth-child(n) {
+          position: static;
+          top: auto;
       }
 
       .expertise-grid {
